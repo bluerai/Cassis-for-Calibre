@@ -32,6 +32,14 @@ app.use(morgan('short', {
   }
 }));
 
+
+// Öffentlich erreichbare Icons
+app.get("/icon512.png", (req, res) => { res.sendFile(join(import.meta.dirname, "icon512.png")); });
+app.get("/icon192.png", (req, res) => { res.sendFile(join(import.meta.dirname, "icon192.png")); });
+app.get("/apple-touch-icon.png", (req, res) => { res.sendFile(join(import.meta.dirname, "apple-touch-icon.png")); });
+app.get("/manifest.webmanifest", (req, res) => { res.sendFile(join(import.meta.dirname, "manifest.webmanifest")); });
+
+
 app.get('/verify', verifyAction);
 
 app.post('/login', loginAction);
@@ -77,36 +85,3 @@ const getLocalIp = () => {
   }
   return '127.0.0.1'; // Fallback auf localhost
 };
-/* 
-function lanOnly(req, res, next) {
-  const clientIP = req.headers['x-forwarded-for']?.split(',')[0] || req.socket.remoteAddress;
-  if (isPrivateIP(clientIP)) {
-    log.debug(`lanOnly: LAN access from: ${req.protocol}://${clientIP}`);
-    return next();
-  } else {
-    log.warn(`lanOnly: WAN access from ip ${req.protocol}://${clientIP} blocked`);
-    return res.status(403).json({ message: "No access." });
-  }
-};
-
-export const isPrivateIP = (ip) => {
-  if (!ip) return false;
-
-  // IPv4 private Netzwerke
-  if (/^(127\.|10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[0-1]))/.test(ip)) {
-    return true;
-  }
-
-  // IPv6 private Netzwerke
-  if (/^(::1|fc00:|fd00:|fe80:)/.test(ip)) {
-    return true;
-  }
-
-  // IPv4-Mapped IPv6 (::ffff:192.168.x.x)
-  if (ip.startsWith("::ffff:")) {
-    const ipv4Part = ip.split(":").pop();
-    return isPrivateIP(ipv4Part);
-  }
-
-  return false;
-}; */
