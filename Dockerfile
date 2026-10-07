@@ -1,5 +1,5 @@
-FROM node:lts-alpine3.23
-RUN apk add tzdata
+FROM node:lts-alpine
+RUN apk upgrade --no-cache && apk add --no-cache tzdata
 
 RUN mkdir -p /app;\
   mkdir -p /home/node/apphome;\
@@ -8,8 +8,8 @@ RUN mkdir -p /app;\
 USER node
 WORKDIR /home/node/apphome
 
-ADD --chown=node:node ./package.json .
-RUN npm install
+COPY --chown=node:node package.json package-lock.json ./
+RUN npm ci
 ADD --chown=node:node . .
 
 ENV HTTP_PORT=80
