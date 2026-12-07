@@ -1,4 +1,4 @@
-FROM node:lts-alpine
+FROM node:24-alpine
 RUN apk upgrade --no-cache && apk add --no-cache tzdata
 
 RUN mkdir -p /app;\
@@ -19,7 +19,7 @@ ENV CASSIS_BOOKS=/books
 ENV CASSIS_METADATA=/books/metadata.db
 
 ENV CASSIS_CACHE=/app/CACHE
-ENV CASSIS_CONFIG=/app/config
+ENV CASSIS_CONFIG=/app/.secrets
 ENV CASSIS_LOGS=/app/logs 
 
 ENV CASSIS_KEYFILE=key.pem

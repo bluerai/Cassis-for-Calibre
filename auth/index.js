@@ -7,7 +7,7 @@ import crypto from 'crypto';
 import { join } from 'path';
 import { log } from '../log.js';
 
-const CASSIS_CONFIG = process.env.CASSIS_CONFIG || "../config";
+const CASSIS_CONFIG = process.env.CASSIS_CONFIG || "../.secrets";
 
 fs.ensureDirSync(CASSIS_CONFIG, (error, exists) => {
   if (error) {
