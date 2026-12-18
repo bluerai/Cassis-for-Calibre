@@ -25,6 +25,6 @@ ENV CASSIS_KEYFILE=key.pem
 ENV CASSIS_CERTFILE=cert.pem
 
 HEALTHCHECK --interval=60m --timeout=5s --start-period=15s --retries=3 \
-  CMD node -e "require('http').get('http://localhost:80/api/health', (r) => {r.statusCode === 200 ? process.exit(0) : process.exit(1)})"
+  CMD node -e "const port=Number(process.env.HTTPS_PORT)||443;require('https').get({hostname:'127.0.0.1',port,path:'/api/health/',rejectUnauthorized:false},(r)=>{let s='';r.on('data',(d)=>s+=d);r.on('end',()=>{if(r.statusCode!==200)process.exit(1);try{const b=JSON.parse(s);process.exit(b.healthy===true?0:1)}catch(e){process.exit(1)}})}).on('error',()=>process.exit(1))"
 
 CMD [ "node", "server.js" ]
