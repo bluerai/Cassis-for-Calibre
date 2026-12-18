@@ -12,7 +12,6 @@ COPY --chown=node:node package.json package-lock.json ./
 RUN npm ci
 ADD --chown=node:node . .
 
-ENV HTTP_PORT=80
 ENV HTTPS_PORT=443
 
 ENV CASSIS_BOOKS=/books
