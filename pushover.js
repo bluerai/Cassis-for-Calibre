@@ -4,7 +4,7 @@ import fs from 'fs-extra';
 import { log } from './log.js';
 import path from 'path';
 
-const messagingfile = path.join(process.env.CASSIS_CONFIG, 'pushover.json');
+const messagingfile = path.join(process.env.CASSIS_SECRETS, 'pushover.json');
 
 class PushMessage {
   constructor(credentials) {

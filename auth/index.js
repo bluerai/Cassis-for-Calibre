@@ -7,9 +7,9 @@ import crypto from 'crypto';
 import { join } from 'path';
 import { log } from '../log.js';
 
-const CASSIS_CONFIG = process.env.CASSIS_CONFIG || "../.secrets";
+const CASSIS_SECRETS = process.env.CASSIS_SECRETS || "./.secrets";
 
-fs.ensureDirSync(CASSIS_CONFIG, (error, exists) => {
+fs.ensureDirSync(CASSIS_SECRETS, (error, exists) => {
   if (error) {
     log.error(message);
     if (error.stack) log.debug(error.stack);
@@ -18,7 +18,7 @@ fs.ensureDirSync(CASSIS_CONFIG, (error, exists) => {
 })
 
 export let JWT = {};
-const authfile = join(CASSIS_CONFIG, "jwt.json");
+const authfile = join(CASSIS_SECRETS, "jwt.json");
 try {
   if (fs.existsSync(authfile)) {
     JWT = fs.readJsonSync(authfile)
@@ -37,7 +37,7 @@ try {
 export const JWT_KEY = JWT.key;
 export const JWT_DURATION = JWT.duration;
 
-const USERSFILE = join(CASSIS_CONFIG, "users.json");
+const USERSFILE = join(CASSIS_SECRETS, "users.json");
 
 //==== Actions ==================================================
 

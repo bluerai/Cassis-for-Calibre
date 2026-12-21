@@ -50,20 +50,19 @@ app.use('/app', protect, appRouter);
 
 app.get('/', (request, response) => response.redirect('/app'));
 
-if (HTTPS_PORT >= 0) {
-  const keyfile = join(process.env.CASSIS_CONFIG, process.env.CASSIS_KEYFILE);
-  const certfile = join(process.env.CASSIS_CONFIG, process.env.CASSIS_CERTFILE);
-  if (fs.existsSync(keyfile) && fs.existsSync(certfile)) {
+const keyfile = join(process.env.CASSIS_SECRETS, process.env.CASSIS_KEYFILE);
+const certfile = join(process.env.CASSIS_SECRETS, process.env.CASSIS_CERTFILE);
 
-    //key + Cert vorhanden, also https, 
-    const options = {
-      key: fs.readFileSync(keyfile),
-      cert: fs.readFileSync(certfile),
-    };
-    https.createServer(options, app).listen(HTTPS_PORT, () => {
-      log(`Https-Server is listening to https://${getLocalIp()}:${HTTPS_PORT}`)
-    });
-  }
+if (fs.existsSync(keyfile) && fs.existsSync(certfile)) {
+
+  //key + Cert vorhanden, also https, 
+  const options = {
+    key: fs.readFileSync(keyfile),
+    cert: fs.readFileSync(certfile),
+  };
+  https.createServer(options, app).listen(HTTPS_PORT, () => {
+    log(`Https-Server is listening to https://${getLocalIp()}:${HTTPS_PORT}`)
+  });
 }
 
 //==== Helper ================================================================
